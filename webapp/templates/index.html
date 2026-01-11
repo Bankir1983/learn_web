@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Прогноз погоды</title>
+    <!-- Подключение Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container-fluid mt-3">
+        <div class="row">
+            <!-- Левая колонка: Новости -->
+            <div class="col-6">
+                <h4>Новости Python</h4>
+                  {% if news_list %}
+        <ul class="list-unstyled">
+        {% for news in news_list %}
+            <li class="mb-2">
+                <a href="{{ news.url }}" target="_blank">{{ news.title }}</a>
+            </li>
+        {% endfor %}
+        </ul>
+    {% else %}
+        <p class="text-muted">Новости временно недоступны</p>
+    {% endif %}
+
+    <h4 class="mt-4">Общие новости</h4>
+    <p>Сайт с новостями обновляется...</p>
+            </div>
+
+            <!-- Правая колонка: Погода -->
+            <div class="col-6">
+                {% if weather_info %}
+                    <h1>Погода: {{ weather_info.temp }}°C</h1>
+                    <p>Ощущается как: {{ weather_info.feels_like }}°C</p>
+                    <p>Влажность: {{ weather_info.humidity }}%</p>
+                    <p>Состояние: {{ weather_info.condition }}</p>
+                {% else %}
+                    <h1>{{ error_message }}</h1>
+                {% endif %}
+
+                <ol>
+                    <li>Один</li>
+                    <li>Два</li>
+                    <li>Три</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Подключение Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
