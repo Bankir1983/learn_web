@@ -1,3 +1,5 @@
 env/
 .idea/
 config.py
+*.db
+webapp/__pycache__/model.cpython-311.pyc
