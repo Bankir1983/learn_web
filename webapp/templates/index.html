@@ -12,6 +12,15 @@
         <div class="row">
             <!-- Левая колонка: Новости -->
             <div class="col-6">
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                    <div class="alert alert-warning" role="alert">
+                        {% for message in messages %}
+                            {{ message }}<br>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                {% endwith %}
                 <h4>Новости Python</h4>
                   {% if news_list %}
         <ul class="list-unstyled">
