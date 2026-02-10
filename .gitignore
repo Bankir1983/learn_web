@@ -3,3 +3,4 @@ env/
 config.py
 *.db
 webapp/__pycache__/model.cpython-311.pyc
+webapp/__pycache__/forms.cpython-311.pyc
